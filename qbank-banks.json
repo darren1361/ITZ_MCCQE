@@ -1,0 +1,67 @@
+{
+  "_comment": "Drive-streamed MCCQE Part I QBanks. Files live privately in dhirenpranami13@gmail.com's Google Drive ('In The Zone - QBanks'), shared only with the Cloud Run service account (792825796609-compute@developer.gserviceaccount.com). Local copies inside resources/ are picked up automatically during development.",
+  "amboss_mccqe1_2026": {
+    "name": "AMBOSS MCCQE Part I 2026",
+    "exam": "MCCQE I",
+    "group": "core",
+    "questionCount": 1857,
+    "driveSqliteId": "1f10TQCf-RTq91S2e9lP6BlaCSSOlT3lc",
+    "driveMediaZipId": "1UkpTrpJVjbHCc0PF0yyectj0-Jopxhkz"
+  },
+  "amboss_mccqe_2026": {
+    "name": "AMBOSS MCCQE Study Plan 2026",
+    "exam": "MCCQE I",
+    "group": "core",
+    "questionCount": 1407,
+    "driveSqliteId": "1YElFwv5NnQr_nk39UO2ZOM83_BTtYZPH",
+    "driveMediaZipId": "1rMs0y409xd5VsTFwALoEmYFj85iV-3Ao"
+  },
+  "aceqbank_2026": {
+    "name": "AceQBank 2026",
+    "exam": "MCCQE I",
+    "group": "core",
+    "questionCount": 2987,
+    "driveSqliteId": "1C3msguj_uVtaDW_X-00n82AMFS3fm4Yl",
+    "driveMediaZipId": "1fuDZMMs39GsTkUyMcMsNHAFNj3OuIgeP"
+  },
+  "cqb_mccqe1_2026": {
+    "name": "CanadaQBank MCCQE I 2026",
+    "exam": "MCCQE I",
+    "group": "core",
+    "questionCount": 3582,
+    "driveSqliteId": "1khcLgvHJNgbn8FwYAZW_jPlarynPjDTb",
+    "driveMediaZipId": "16x_ZwejOC32MkYlYeEk9nJCMDdJixd_B"
+  },
+  "mcc_mcq_425c_2026": {
+    "name": "MCC MCQ 425C 2026",
+    "exam": "MCCQE I",
+    "group": "mcc_official",
+    "questionCount": 115,
+    "driveSqliteId": "1HCnwY8BXSamLLzk1IO7EKDGkOw8jWa6K",
+    "driveMediaZipId": "13XyzxINt-5SyDM-SpEZ0qOLFVE8wri5t"
+  },
+  "mcc_mcq_425a_2025": {
+    "name": "MCC MCQ 425A 2025",
+    "exam": "MCCQE I",
+    "group": "mcc_official",
+    "questionCount": 115,
+    "driveSqliteId": "1Nx5HgrCE-Dk6bqi72qZdIWmAtWttkQNS",
+    "driveMediaZipId": "1z4X2Ir_SDHUrZImSl58MuDbcY7Cl5BY8"
+  },
+  "mcc_mcq_424b_2025": {
+    "name": "MCC MCQ 424B 2025",
+    "exam": "MCCQE I",
+    "group": "mcc_official",
+    "questionCount": 115,
+    "driveSqliteId": "1zHtn7zdc095LoTb_S8kZ35P3KnxCTqbk",
+    "driveMediaZipId": "1fXFCL559CM0PF_7haab-CyVyJND_LZOM"
+  },
+  "mcc_mcq_324b_2025": {
+    "name": "MCC MCQ 324B 2025",
+    "exam": "MCCQE I",
+    "group": "mcc_official",
+    "questionCount": 230,
+    "driveSqliteId": "1vUsniRTS-L8fe1zubwYBIfJMcC2wZEOW",
+    "driveMediaZipId": "1j1zHoUkrXnAefToU-7KwBBFFhkATPLbi"
+  }
+}

@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #4A154B;
+    --color-accent-gold: #F5A623;
+    --color-accent-teal: #14B8A6;
+    --color-blue: #2563EB;
+    --color-success: #10B981;
+    --color-warning: #FBBF24;
+    --color-orange: #F97316;
+    --color-critical: #EF4444;
+    --surface-canvas: #f6f4f8;
+    --surface-card: #ffffff;
+    --surface-subtle: #efeaf3;
+    --ink-primary: #1a1025;
+    --ink-secondary: #4a3f55;
+    --ink-muted: #6e637a;
+    --border-hairline: rgba(74, 21, 75, 0.1);
+    --brand-navy: #4A154B;
+    --brand-mcc: #2563EB;
+    --brand-teal: #14B8A6;
+    --brand-amber: #F5A623;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.022em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Target App UI System v2.0 elevated card */
+.itz-card {
+  background: #ffffff;
+  border: 1px solid rgba(74, 21, 75, 0.08);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(74, 21, 75, 0.08);
+}
+
+/* Design System v2.4 button helpers */
+.itz-btn-primary {
+  background-color: #14B8A6;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.itz-btn-primary:hover {
+  background-color: #0d9488;
+}
+.itz-btn-secondary {
+  background-color: #F5A623;
+  color: #1a1025;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.itz-btn-outline {
+  border: 1.2px solid #4A154B;
+  color: #4A154B;
+  border-radius: 12px;
+  font-weight: 700;
+  background: #ffffff;
+}
+
+.itz-purple-hero {
+  background: linear-gradient(135deg, #4A154B 0%, #3a0f3b 55%, #2b0b32 100%);
+}
+
+.itz-card-hover {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.itz-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(74, 21, 75, 0.25);
+  box-shadow:
+    0 4px 10px -2px rgba(15, 23, 42, 0.05),
+    0 18px 34px -18px rgba(74, 21, 75, 0.16);
+}
+
+/* Subtle architectural grid overlay for hero cards */
+.itz-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Subtle enter animation */
+@keyframes itz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.itz-animate-in {
+  animation: itz-fade-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Refined thin scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Clinical QBank prose typography */
+.qbank-prose {
+  color: #1e293b;
+}
+
+.qbank-prose p + p {
+  margin-top: 0.7rem;
+}
+
+.qbank-prose ul,
+.qbank-prose ol {
+  margin: 0.6rem 0 0.6rem 1.25rem;
+}
+
+.qbank-prose li + li {
+  margin-top: 0.28rem;
+}
+
+.qbank-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 0.9rem 0;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  box-shadow: 0 4px 16px -8px rgba(15, 23, 42, 0.12);
+}
+
+.qbank-prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.9rem 0;
+  font-size: 0.85rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.qbank-prose th,
+.qbank-prose td {
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+
+.qbank-prose th:last-child,
+.qbank-prose td:last-child {
+  border-right: 0;
+}
+
+.qbank-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.qbank-prose th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.qbank-prose mark.mcc-hl {
+  background: linear-gradient(120deg, rgba(254, 240, 138, 0.95) 0%, rgba(253, 224, 71, 0.75) 100%);
+  color: #0f172a;
+  padding: 0.5px 2px;
+  border-radius: 3px;
+}
+
+.qbank-prose a {
+  color: #4A154B;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Keyboard hint chip */
+.itz-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #475569;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+}
+
+/* Exam Dark Mode Prose Override */
+.exam-dark .qbank-prose {
+  color: #e2e8f0;
+}
+.exam-dark .qbank-prose table {
+  background: #131f33;
+  border-color: #334155;
+}
+.exam-dark .qbank-prose th {
+  background: #1e293b;
+  color: #f8fafc;
+}
+.exam-dark .qbank-prose th,
+.exam-dark .qbank-prose td {
+  border-color: #334155;
+}
+.exam-dark .qbank-prose a {
+  color: #5eead4;
+}
+.exam-dark .qbank-prose mark.mcc-hl {
+  background: rgba(250, 204, 21, 0.35);
+  color: #fef9c3;
+}
+.exam-dark .itz-kbd {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* Rich Anki Flashcard Rendering */
+.anki-card-html {
+  line-height: 1.65;
+  color: #0f172a;
+}
+.anki-card-html img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  margin: 0.75rem auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #ffffff;
+}
+.anki-card-html ul,
+.anki-card-html ol {
+  margin: 0.5rem 0 0.5rem 1.35rem;
+}
+.anki-card-html li + li {
+  margin-top: 0.25rem;
+}
+.anki-card-html table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.anki-card-html th,
+.anki-card-html td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.6rem;
+}
+.anki-card-html th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+.anki-cloze-blank {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.4rem;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 800;
+  border: 1px solid #c7d2fe;
+}
+.anki-cloze-ans {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.4rem;
+  background: #e0e7ff;
+  color: #312e81;
+  font-weight: 800;
+}
+.anki-extra-block {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e2e8f0;
+}
+.anki-extra-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4f46e5;
+  margin-bottom: 0.3rem;
+}
+.anki-extra-body {
+  font-size: 0.92rem;
+  color: #334155;
+}
+.anki-audio-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.65rem 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+}
+.anki-audio-wrap audio {
+  height: 34px;
+  max-width: 100%;
+}
+.anki-audio-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #475569;
+}
