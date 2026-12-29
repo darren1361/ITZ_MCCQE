@@ -1,0 +1,19 @@
+{
+  "name": "In The Zone — MCCQE Part I",
+  "short_name": "ITZ MCCQE",
+  "description": "MCCQE Part I question banks, SI lab values, mistake log, flashcards, and Dr. ITZ tutor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4f8",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
