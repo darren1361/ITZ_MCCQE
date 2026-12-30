@@ -1,4 +1,5 @@
-﻿import type { SavedBlock } from '../types';
+import type { SavedBlock } from '../types';
+import { BLOCKS_KEY } from './offlineSync';
 
 export interface GoogleUserProfile {
   name: string;
@@ -10,7 +11,6 @@ const PROFILE_KEY = 'itz2_mccqe_google_profile_v1';
 const LAST_SYNC_KEY = 'itz2_mccqe_last_drive_sync_v1';
 const TOKEN_KEY = 'itz2_mccqe_google_token_v1';
 const DECK_OPTS_KEY = 'itz2_mccqe_anki_deck_opts_v1';
-const BLOCKS_KEY = 'itz2_mccqe_saved_blocks_v1';
 
 const SYNC_FOLDER_NAME = 'ITZ2_MCCQE_Sync';
 const SYNC_FILE_NAME = 'progress.json';
@@ -33,8 +33,34 @@ declare global {
   }
 }
 
-export function getGoogleClientId(): string {
+let runtimeGoogleClientId = '';
+let runtimeConfigPromise: Promise<string> | null = null;
+
+function getBuildTimeGoogleClientId(): string {
   return String((import.meta as any).env?.VITE_GOOGLE_CLIENT_ID || '').trim();
+}
+
+export function getGoogleClientId(): string {
+  return getBuildTimeGoogleClientId() || runtimeGoogleClientId;
+}
+
+export async function loadRuntimeConfig(): Promise<string> {
+  const buildTime = getBuildTimeGoogleClientId();
+  if (buildTime) return buildTime;
+  if (runtimeGoogleClientId) return runtimeGoogleClientId;
+  if (!runtimeConfigPromise) {
+    runtimeConfigPromise = fetch('/api/config')
+      .then((res) => (res.ok ? res.json() : { googleClientId: '' }))
+      .then((data: any) => {
+        runtimeGoogleClientId = String(data?.googleClientId || '').trim();
+        return runtimeGoogleClientId;
+      })
+      .catch(() => {
+        runtimeConfigPromise = null;
+        return '';
+      });
+  }
+  return runtimeConfigPromise;
 }
 
 export function loadSavedGoogleProfile(): GoogleUserProfile | null {
@@ -89,9 +115,9 @@ export function signOutGoogle(): void {
 }
 
 export async function signInWithGoogle(): Promise<{ token: string; profile: GoogleUserProfile }> {
-  const clientId = getGoogleClientId();
+  const clientId = getGoogleClientId() || (await loadRuntimeConfig());
   if (!clientId) {
-    throw new Error('Add VITE_GOOGLE_CLIENT_ID to your .env file first, then rebuild the app.');
+    throw new Error('Set GOOGLE_CLIENT_ID (runtime) or VITE_GOOGLE_CLIENT_ID (build-time) first.');
   }
   const oauth2 = window.google?.accounts?.oauth2;
   if (!oauth2) {

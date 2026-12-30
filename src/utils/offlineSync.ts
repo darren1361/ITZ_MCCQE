@@ -1,6 +1,6 @@
 import type { SavedBlock } from '../types';
 
-const BLOCKS_KEY = 'itz2_mccqe_blocks_v1';
+export const BLOCKS_KEY = 'itz2_mccqe_blocks_v1';
 const PENDING_KEY = 'itz2_mccqe_pending_sync_v1';
 const MAX_BLOCKS = 25;
 

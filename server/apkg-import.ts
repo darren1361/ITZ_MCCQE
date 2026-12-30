@@ -16,7 +16,8 @@ import unzipper from 'unzipper';
 import { DatabaseSync } from 'node:sqlite';
 import type { FlashcardRecord } from './store';
 
-export const ANKI_MEDIA_DIR = path.join(process.cwd(), 'data', 'anki-media');
+const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), 'data'));
+export const ANKI_MEDIA_DIR = path.join(DATA_DIR, 'anki-media');
 
 const UUID_RE = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
 const SKIP_FIELD_NAME_RE =
