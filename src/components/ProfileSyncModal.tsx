@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   CloudDownload,
@@ -12,10 +12,12 @@ import {
   X,
 } from 'lucide-react';
 import type { SavedBlock } from '../types';
+import { BLOCKS_KEY } from '../utils/offlineSync';
 import {
   getActiveToken,
   getGoogleClientId,
   loadLastDriveSync,
+  loadRuntimeConfig,
   loadSavedGoogleProfile,
   pullProgressFromDrive,
   pushProgressToDrive,
@@ -36,7 +38,6 @@ interface Props {
 }
 
 const DECK_OPTS_KEY = 'itz2_mccqe_anki_deck_opts_v1';
-const BLOCKS_KEY = 'itz2_mccqe_saved_blocks_v1';
 
 export default function ProfileSyncModal({
   open,
@@ -53,7 +54,22 @@ export default function ProfileSyncModal({
   const [status, setStatus] = useState<{ text: string; tone: 'ok' | 'err' } | null>(null);
   const [profile, setProfile] = useState<GoogleUserProfile | null>(() => loadSavedGoogleProfile());
   const [lastSync, setLastSync] = useState<string | null>(() => loadLastDriveSync());
-  const hasClientId = Boolean(getGoogleClientId());
+  const [clientId, setClientId] = useState(() => getGoogleClientId());
+  const [configLoaded, setConfigLoaded] = useState(() => Boolean(getGoogleClientId()));
+  const hasClientId = Boolean(clientId);
+
+  useEffect(() => {
+    if (!open || hasClientId) return;
+    let active = true;
+    loadRuntimeConfig().then((id) => {
+      if (!active) return;
+      if (id) setClientId(id);
+      setConfigLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [open, hasClientId]);
 
   if (!open) return null;
 
@@ -249,9 +265,9 @@ export default function ProfileSyncModal({
               )}
             </div>
 
-            {!hasClientId && (
+            {configLoaded && !hasClientId && (
               <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/70 rounded-xl p-2.5">
-                Add <code>VITE_GOOGLE_CLIENT_ID</code> to your <code>.env</code> file and rebuild to enable Google Sign-In.
+                Add <code>GOOGLE_CLIENT_ID</code> at runtime (or <code>VITE_GOOGLE_CLIENT_ID</code> at build time) to enable Google Sign-In.
               </p>
             )}
 

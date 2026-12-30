@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Loader2, ShieldCheck } from 'lucide-react';
 import {
   getGoogleClientId,
+  loadRuntimeConfig,
   pullProgressFromDrive,
   signInWithGoogle,
   type GoogleUserProfile,
@@ -17,7 +18,22 @@ export default function LoginLanding({ onSignedIn, onContinueLocal }: Props) {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
-  const hasClientId = Boolean(getGoogleClientId());
+  const [clientId, setClientId] = useState(() => getGoogleClientId());
+  const [configLoaded, setConfigLoaded] = useState(() => Boolean(getGoogleClientId()));
+  const hasClientId = Boolean(clientId);
+
+  useEffect(() => {
+    if (hasClientId) return;
+    let active = true;
+    loadRuntimeConfig().then((id) => {
+      if (!active) return;
+      if (id) setClientId(id);
+      setConfigLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, [hasClientId]);
 
   async function handleGoogleLogin() {
     setBusy(true);
@@ -104,10 +120,10 @@ export default function LoginLanding({ onSignedIn, onContinueLocal }: Props) {
         </div>
 
         <div className="mt-8 space-y-3">
-          {!hasClientId && (
+          {configLoaded && !hasClientId && (
             <div className="rounded-xl bg-[#FBBF24]/15 border border-[#F5A623]/35 px-3.5 py-2.5 text-[11.5px] leading-snug text-[#6b4400] text-center">
               Google Sign-In isn&apos;t configured yet. Continue locally or add{' '}
-              <code>VITE_GOOGLE_CLIENT_ID</code>.
+              <code>GOOGLE_CLIENT_ID</code> (or <code>VITE_GOOGLE_CLIENT_ID</code>).
             </div>
           )}
 

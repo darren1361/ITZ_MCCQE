@@ -79,6 +79,13 @@ app.get('/api/health', (_req, res) => {
   res.json({ ok: true, exam: 'MCCQE Part I', version: '2.0.0' });
 });
 
+app.get('/api/config', (_req, res) => {
+  const googleClientId = String(
+    process.env.GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || ''
+  ).trim();
+  res.json({ googleClientId });
+});
+
 app.get('/api/qbank/banks', (_req, res) => {
   res.json({ banks: listBanks() });
 });
